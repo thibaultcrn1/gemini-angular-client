@@ -1,0 +1,17 @@
+<form class="input-container" (ngSubmit)="onSubmit()">
+    <div class="input-box">
+        <textarea
+            name="message"
+            [(ngModel)]="text"
+            placeholder="Message à l'IA..."
+            rows="1"
+            (keydown.enter)="onEnter($event)"
+        ></textarea>
+        <button class="send-button" title="Envoyer" type="submit" [disabled]="text.trim().length === 0">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+                <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+            </svg>
+        </button>
+    </div>
+    <p class="footer-text">L'IA peut faire des erreurs.</p>
+</form>

@@ -1,0 +1,12 @@
+<div class="message-item" [class.user]="isUser()" [class.assistant]="!isUser()">
+    <div class="avatar">
+        <img [src]="isUser() ? 'assets/user-icon.png' : 'assets/icon-ai.png'" alt="avatar">
+    </div>
+    <div class="content">
+        <div class="sender-name">
+            {{ isUser() ? 'Vous' : 'IA' }}
+            <span class="timestamp">• {{ message().timestamp | date : 'short' }}</span>
+        </div>
+        <div class="text-body" [innerHTML]="message().text | markdown"></div>
+    </div>
+</div>

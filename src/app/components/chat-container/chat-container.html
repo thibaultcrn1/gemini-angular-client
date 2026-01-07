@@ -1,0 +1,23 @@
+<div class="main-layout">
+    <app-chat-header></app-chat-header>
+
+    @if (error()) {
+        <div class="error-banner" role="alert">
+            <div class="error-text">{{ error() }}</div>
+            <button type="button" class="error-close" (click)="clearError()" aria-label="Fermer">
+                ✕
+            </button>
+        </div>
+    }
+
+    @if (isLoading()) {
+        <div class="loading">
+            <div class="spinner" aria-hidden="true"></div>
+            <div>Chargement…</div>
+        </div>
+    }
+
+    <app-message-list [messages]="messages()"></app-message-list>
+
+    <app-message-input (sendMessage)="onSendMessage($event)"></app-message-input>
+</div>
